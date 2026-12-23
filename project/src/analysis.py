@@ -3,19 +3,18 @@ import numpy as np
 import matplotlib.pyplot as plt
 from load_data import load_spells_data
 
-# --- Функции расчёта (пункты 1-6) ---
 
 def calc_components_count(spell):
-    # Пункт 6: вычисляемое значение (сколько всего компонентов требует заклинание: V + S + M)
+    #вычисляемое значение (сколько всего компонентов требует заклинание: V + S + M)
     return spell['verbal'] + spell['somatic'] + spell['material']
 
 def calc_average_range(data):
-    # Пункт 2: средняя дистанция заклинаний (в футах)
+    #средняя дистанция заклинаний (в футах)
     total_range = sum(s['range_feet'] for s in data)
     return total_range / len(data)
 
 def get_top_school(data):
-    # Пункт 3: школа магии с самым большим количеством заклинаний
+    #школа магии с самым большим количеством заклинаний
     school_counts = {}
     for s in data:
         school = s['school']
@@ -24,7 +23,7 @@ def get_top_school(data):
     return top_school, school_counts
 
 def get_spells_by_level(data):
-    # Пункт 4: количество заклинаний по уровням (от 0-го заговора до 9-го круга)
+    #количество заклинаний по уровням (от 0-го заговора до 9-го круга)
     level_counts = {}
     for s in data:
         lvl = s['level']
