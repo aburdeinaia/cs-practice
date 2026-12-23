@@ -73,7 +73,7 @@ def main():
         f.write(output_text)
 
     # --- Блок NumPy ---
-    # Берем дистанции заклинаний (ограничим выбросы в милях для наглядности или берем все)
+    # Берем дистанции заклинаний 
     ranges = np.array([s['range_feet'] for s in data if s['range_feet'] <= 1000])
     print("\n--- NumPy Анализ ---")
     print("Форма массива дистанций (до 1000 фт.):", ranges.shape)
